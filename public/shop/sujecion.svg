@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#E0F2FE"/>
+  <rect x="40" y="40" width="320" height="320" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="200" cy="190" r="55" fill="none" stroke="#002E66" stroke-width="10"/>
+  <circle cx="200" cy="190" r="28" fill="#0077C8"/>
+  <rect x="185" y="130" width="30" height="20" rx="2" fill="#38BDF8"/>
+  <text x="200" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#64748B">SUJECIÓN</text>
+</svg>
