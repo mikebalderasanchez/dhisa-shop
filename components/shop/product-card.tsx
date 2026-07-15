@@ -10,6 +10,7 @@ import {
   type Product,
 } from "@/lib/products";
 import { useCartStore } from "@/lib/cart-store";
+import { FavoriteButton } from "./favorite-button";
 
 export function ProductCard({ product }: { product: Product }) {
   const addItem = useCartStore((s) => s.addItem);
@@ -17,21 +18,29 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col border border-slate-100 bg-white rounded-sm hover:border-blue-100 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300">
-      <Link
-        href={`/tienda/producto/${product.slug}`}
-        className="relative aspect-square bg-slate-50 overflow-hidden"
-      >
-        <Image
-          src={product.image}
-          alt={product.name}
-          fill
-          className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
-          sizes="(max-width: 768px) 100vw, 33vw"
-        />
-        <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-white/90 text-slate-600 px-2 py-1">
+      <div className="relative aspect-square bg-slate-50 overflow-hidden">
+        <Link
+          href={`/tienda/producto/${product.slug}`}
+          className="absolute inset-0"
+        >
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
+            sizes="(max-width: 768px) 100vw, 33vw"
+          />
+        </Link>
+        <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-white/90 text-slate-600 px-2 py-1 z-10">
           {getCategoryLabel(product.category)}
         </span>
-      </Link>
+        <FavoriteButton
+          productId={product.id}
+          productName={product.name}
+          size="sm"
+          className="absolute top-3 right-3 z-10 shadow-sm"
+        />
+      </div>
 
       <div className="flex flex-col flex-1 p-5 gap-3">
         <div>

@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "./logo";
 import { CartIcon } from "./shop/cart-icon";
+import { FavoritesIcon } from "./shop/favorites-icon";
 
 const navLinks = [
   { name: "Inicio", href: "/" },
@@ -38,6 +39,7 @@ export function Header() {
               {link.name}
             </Link>
           ))}
+          <FavoritesIcon />
           <CartIcon />
           <Link
             href="/tienda"
@@ -48,6 +50,7 @@ export function Header() {
         </nav>
 
         <div className="flex md:hidden items-center gap-4">
+          <FavoritesIcon />
           <CartIcon />
           <button
             className="text-dhisa-dark"
@@ -76,6 +79,13 @@ export function Header() {
                   {link.name}
                 </Link>
               ))}
+              <Link
+                href="/favoritos"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-2xl font-bold text-dhisa-dark"
+              >
+                Favoritos
+              </Link>
               <Link
                 href="/carrito"
                 onClick={() => setMobileMenuOpen(false)}

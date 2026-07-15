@@ -57,6 +57,7 @@ export function Footer() {
                 Corte HSS
               </FooterLink>
               <FooterLink href="/tienda?categoria=medicion">Medición</FooterLink>
+              <FooterLink href="/favoritos">Favoritos</FooterLink>
               <FooterLink href="/carrito">Carrito</FooterLink>
             </ul>
           </div>

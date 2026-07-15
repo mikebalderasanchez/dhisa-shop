@@ -11,6 +11,7 @@ import {
   products,
 } from "@/lib/products";
 import { AddToCartButton } from "@/components/shop/add-to-cart-button";
+import { FavoriteButton } from "@/components/shop/favorite-button";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -89,10 +90,16 @@ export default async function ProductDetailPage({ params }: Props) {
               {product.description}
             </p>
 
-            <AddToCartButton
-              productId={product.id}
-              availability={product.availability}
-            />
+            <div className="flex flex-wrap items-center gap-3">
+              <AddToCartButton
+                productId={product.id}
+                availability={product.availability}
+              />
+              <FavoriteButton
+                productId={product.id}
+                productName={product.name}
+              />
+            </div>
 
             <div className="pt-6 border-t border-slate-100">
               <h2 className="text-sm font-bold uppercase tracking-wide text-slate-800 mb-4">
